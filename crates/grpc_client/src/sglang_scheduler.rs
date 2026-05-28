@@ -323,7 +323,7 @@ impl SglangSchedulerClient {
         tool_call_constraint: Option<(String, String)>,
     ) -> Result<Option<proto::sampling_params::Constraint>, String> {
         let mut constraints = Vec::new();
-
+	warn!("bcfc1");
         // Handle response_format constraints
         match &request.response_format {
             Some(ResponseFormat::JsonObject) => {
@@ -337,6 +337,9 @@ impl SglangSchedulerClient {
                 let schema_str = serde_json::to_string(&json_schema.schema)
                     .map_err(|e| format!("Failed to serialize JSON schema: {e}"))?;
                 constraints.push(proto::sampling_params::Constraint::JsonSchema(schema_str));
+            }
+            Some(ResponseFormat::StructuralTag { triggers: _ , structures: _ }) => {
+	        // TODO
             }
             Some(ResponseFormat::Text) | None => {
                 // No constraint for text format

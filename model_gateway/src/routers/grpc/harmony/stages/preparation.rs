@@ -294,6 +294,7 @@ impl HarmonyPreparationStage {
             ResponseFormat::Text => return Ok(None),
             ResponseFormat::JsonObject => Cow::Owned(serde_json::json!({"type": "object"})),
             ResponseFormat::JsonSchema { json_schema } => Cow::Borrowed(&json_schema.schema),
+            ResponseFormat::StructuralTag { triggers, structures } => Cow::Owned(serde_json::json!({"triggers": triggers, "structures": structures})),
         };
 
         let tag = build_text_format_structural_tag(&schema).map_err(|e| {

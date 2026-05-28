@@ -220,6 +220,11 @@ pub enum ResponseFormat {
     JsonObject,
     #[serde(rename = "json_schema")]
     JsonSchema { json_schema: JsonSchemaFormat },
+    #[serde(rename = "structural_tag")]
+    StructuralTag { 
+        triggers: Vec<String>,
+	structures: Vec<Value>,
+    },
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize, schemars::JsonSchema)]

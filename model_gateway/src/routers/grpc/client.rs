@@ -16,6 +16,8 @@ use crate::routers::grpc::{
     MultimodalData,
 };
 
+use tracing::{ warn, };
+
 /// Health check response (common across backends)
 #[derive(Debug, Clone)]
 pub struct HealthCheckResponse {
@@ -169,6 +171,7 @@ impl GrpcClient {
         url: &str,
         runtime_type: &str,
     ) -> Result<Self, Box<dyn std::error::Error + Send + Sync>> {
+        warn!("Hello World 2!");
         match runtime_type {
             "sglang" => Ok(Self::Sglang(SglangSchedulerClient::connect(url).await?)),
             "vllm" => Ok(Self::Vllm(VllmEngineClient::connect(url).await?)),
@@ -320,6 +323,7 @@ impl GrpcClient {
         &mut self,
         req: ProtoGenerateRequest,
     ) -> Result<ProtoStream, tonic::Status> {
+        warn!("Hello World 3!");
         match (self, req) {
             (Self::Sglang(client), ProtoGenerateRequest::Sglang(boxed_req)) => {
                 let stream = client.generate(*boxed_req).await?;
@@ -389,6 +393,7 @@ impl GrpcClient {
         multimodal_inputs: Option<MultimodalData>,
         tool_constraints: Option<(String, String)>,
     ) -> Result<ProtoGenerateRequest, String> {
+        warn!("Hello World 4!");
         match self {
             Self::Sglang(client) => {
                 let sglang_mm = multimodal_inputs.map(|mm| match mm {
@@ -477,6 +482,8 @@ impl GrpcClient {
         multimodal_inputs: Option<MultimodalData>,
         tool_constraints: Option<(String, String)>,
     ) -> Result<ProtoGenerateRequest, String> {
+        warn!("Hello World 5!");
+
         match self {
             Self::Sglang(client) => {
                 let sglang_mm = multimodal_inputs.map(|mm| match mm {
@@ -559,6 +566,7 @@ impl GrpcClient {
         original_text: String,
         token_ids: Vec<u32>,
     ) -> Result<ProtoGenerateRequest, String> {
+        warn!("Hello World 6!");
         match self {
             Self::Sglang(client) => {
                 let req = client.build_generate_request_from_completion(
@@ -615,6 +623,7 @@ impl GrpcClient {
         original_text: Option<String>,
         token_ids: Vec<u32>,
     ) -> Result<ProtoGenerateRequest, String> {
+        warn!("Hello World 7!");
         match self {
             Self::Sglang(client) => {
                 let req = client.build_plain_generate_request(

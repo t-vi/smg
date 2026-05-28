@@ -12,6 +12,7 @@ use openai_protocol::chat::ChatCompletionRequest;
 use serde_json::to_value;
 use tokio::sync::mpsc;
 use tokio_stream::wrappers::UnboundedReceiverStream;
+use tracing::warn;
 
 use super::{
     context::{ComponentRefs, PayloadState, RequestContext, SharedComponents, WorkerSelection},
@@ -49,6 +50,7 @@ pub(super) async fn route_chat(
     body: &ChatCompletionRequest,
     model_id: &str,
 ) -> Response {
+    warn!("hello route chat");
     let start = Instant::now();
     let model = model_id;
     let streaming = body.stream;

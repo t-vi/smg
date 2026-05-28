@@ -6,7 +6,7 @@ use openai_protocol::{
     common::{StringOrArray, ToolChoice, ToolChoiceValue},
     messages::CreateMessageRequest,
 };
-use tracing::{debug, error};
+use tracing::{debug, error, warn};
 
 use crate::routers::{
     error,
@@ -44,6 +44,7 @@ impl MessagePreparationStage {
         ctx: &mut RequestContext,
         request: &CreateMessageRequest,
     ) -> Result<(), Response> {
+        warn!("mps1");
         // Step 0: Resolve tokenizer from registry (cached for reuse in response processing)
         let tokenizer = utils::resolve_tokenizer(ctx, "MessagePreparationStage::prepare_messages")
             .map_err(|e| *e)?;

@@ -6,7 +6,7 @@ use openai_protocol::{
     chat::ChatCompletionRequest,
     common::{ToolChoice, ToolChoiceValue},
 };
-use tracing::{debug, error};
+use tracing::{debug, error, warn};
 
 use crate::routers::{
     error,
@@ -45,7 +45,7 @@ impl ChatPreparationStage {
         // Step 0: Resolve tokenizer from registry (cached for reuse in response processing)
         let tokenizer =
             utils::resolve_tokenizer(ctx, "ChatPreparationStage::prepare_chat").map_err(|e| *e)?;
-
+	warn!("CPS1");
         // Step 1: Filter tools if needed
         let body_ref = utils::filter_chat_request_by_tool_choice(request);
 

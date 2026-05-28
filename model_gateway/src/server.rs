@@ -194,6 +194,7 @@ async fn v1_chat_completions(
     Extension(tenant_meta): Extension<middleware::TenantRequestMeta>,
     ValidatedJson(body): ValidatedJson<ChatCompletionRequest>,
 ) -> Response {
+    warn!("hello cc1");
     state
         .router
         .route_chat(Some(&headers), &tenant_meta, &body, &body.model)
@@ -206,6 +207,7 @@ async fn v1_completions(
     Extension(tenant_meta): Extension<middleware::TenantRequestMeta>,
     ValidatedJson(body): ValidatedJson<CompletionRequest>,
 ) -> Response {
+    warn!("hello cc2");
     state
         .router
         .route_completion(Some(&headers), &tenant_meta, &body, &body.model)

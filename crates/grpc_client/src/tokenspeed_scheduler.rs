@@ -533,6 +533,9 @@ impl TokenSpeedSchedulerClient {
                     schema_str,
                 ));
             }
+            Some(ResponseFormat::StructuralTag { triggers: _, structures: _ }) => {
+	        // TODO
+            }
             Some(ResponseFormat::Text) | None => {}
         }
 

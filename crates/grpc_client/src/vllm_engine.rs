@@ -272,6 +272,9 @@ impl VllmEngineClient {
                     .map_err(|e| format!("Failed to serialize JSON schema: {e}"))?;
                 constraints.push(proto::sampling_params::Constraint::JsonSchema(schema_str));
             }
+            Some(ResponseFormat::StructuralTag { triggers: _ , structures: _ }) => {
+	        // TODO
+            }
             Some(ResponseFormat::Text) | None => {
                 // No constraint for text format
             }

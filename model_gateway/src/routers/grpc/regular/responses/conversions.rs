@@ -303,6 +303,7 @@ fn map_text_to_response_format(text: Option<&TextConfig>) -> Option<ResponseForm
     let text_config = text?;
     let format = text_config.format.as_ref()?;
 
+    warn!("Hello World 1!");
     match format {
         TextFormat::Text => Some(ResponseFormat::Text),
         TextFormat::JsonObject => Some(ResponseFormat::JsonObject),
